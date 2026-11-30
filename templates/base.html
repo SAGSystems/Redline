@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Redline Games{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        fontFamily: { sans: ['"DM Sans"', 'sans-serif'] },
+        colors: { bg: '#0a0407', card: '#170a0d', line: '#e0343c', wine: '#5a0e1b' },
+      } },
+    };
+  </script>
+</head>
+<body class="bg-bg text-white font-sans min-h-screen flex flex-col"
+      style="background-image:radial-gradient(ellipse 60% 240px at 50% 70px, rgba(120,15,35,.35), transparent 80%);background-repeat:no-repeat">
+
+{% with n=request.resolver_match.url_name %}
+<header class="border-b border-white/10 bg-black/30">
+  <div class="max-w-[1060px] mx-auto px-4 py-3 flex flex-wrap items-center gap-3">
+    <a href="{% url 'home' %}" class="flex items-center gap-2 mr-2">
+      <span class="w-7 h-4 bg-line rounded-t-full"></span>
+      <span class="text-xl font-bold tracking-wide">REDLINE</span>
+    </a>
+    <nav class="flex gap-1 text-sm">
+      <a href="{% url 'home' %}" class="px-3.5 py-2 rounded-xl {% if n == 'home' %}bg-wine text-white{% else %}text-white/60 hover:text-white{% endif %}">Inicio</a>
+      <a href="{% url 'catalog' %}" class="px-3.5 py-2 rounded-xl {% if n == 'catalog' %}bg-wine text-white{% else %}text-white/60 hover:text-white{% endif %}">Catálogo</a>
+    </nav>
+
+    <div class="ml-auto flex items-center gap-3">
+      <form action="{% url 'catalog' %}" method="get">
+        <input type="text" name="q" value="{{ request.GET.q }}" placeholder="Buscar juegos..."
+               class="w-44 md:w-80 rounded-full bg-card border border-white/10 px-4 py-2 text-sm placeholder-white/40 focus:outline-none focus:border-line">
+      </form>
+      {% if not user.is_staff %}
+      <a href="{% url 'cart' %}" class="flex items-center gap-2 rounded-full border border-white/10 bg-card px-4 py-2 text-sm">
+        Carrito <span class="bg-line rounded-full text-xs font-bold px-2 py-0.5">{{ cart_count }}</span>
+      </a>
+      {% endif %}
+      {% if user.is_authenticated %}
+      <details class="relative">
+        <summary class="list-none cursor-pointer rounded-full border border-white/10 bg-card px-4 py-2 text-sm">{{ user.username }} ▾</summary>
+        <div class="absolute right-0 mt-2 w-52 rounded-xl bg-card border border-white/10 p-1.5 z-20 text-sm">
+          <a href="{% url 'profile' %}" class="block rounded-lg px-3 py-2 hover:bg-wine">Mi perfil</a>
+          {% if user.is_staff %}
+          <a href="{% url 'game_create' %}" class="block rounded-lg px-3 py-2 hover:bg-wine">+ Agregar juego</a>
+          <a href="/admin/" class="block rounded-lg px-3 py-2 hover:bg-wine">Panel de administración</a>
+          {% else %}
+          <a href="{% url 'library' %}" class="block rounded-lg px-3 py-2 hover:bg-wine">Mi biblioteca</a>
+          <a href="{% url 'achievements' %}" class="block rounded-lg px-3 py-2 hover:bg-wine">Logros</a>
+          {% endif %}
+          <form method="post" action="{% url 'logout' %}">{% csrf_token %}
+            <button class="w-full text-left rounded-lg px-3 py-2 hover:bg-wine">Cerrar sesión</button>
+          </form>
+        </div>
+      </details>
+      {% else %}
+      <a href="{% url 'login' %}" class="rounded-full bg-line px-4 py-2 text-sm font-bold">Ingresar</a>
+      {% endif %}
+    </div>
+  </div>
+</header>
+{% endwith %}
+
+<main class="max-w-[1060px] w-full mx-auto px-4 py-7 flex-1">
+  {% if messages %}
+  <div class="mb-5 space-y-2">
+    {% for m in messages %}
+    <div class="rounded-xl px-4 py-2.5 text-sm bg-wine/60 border border-line/30">{{ m }}</div>
+    {% endfor %}
+  </div>
+  {% endif %}
+  {% block content %}{% endblock %}
+</main>
+
+<footer class="border-t border-white/10 py-5 text-center text-xs text-white/60">
+  Redline Games · Proyecto académico · Datos de ejemplo
+</footer>
+</body>
+</html>

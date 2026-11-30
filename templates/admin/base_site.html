@@ -1,0 +1,109 @@
+{% extends "admin/base.html" %}
+{% block title %}{% if subtitle %}{{ subtitle }} | {% endif %}{{ title }} | Redline Admin{% endblock %}
+
+{% block extrastyle %}{{ block.super }}
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root, html[data-theme="light"], html[data-theme="dark"] {
+    --primary: #5a0e1b;
+    --secondary: #3d0a14;
+    --accent: #e0343c;
+    --primary-fg: #fff;
+    --body-fg: #f3e9ea;
+    --body-bg: #0a0407;
+    --body-quiet-color: #b3a0a3;
+    --body-loud-color: #fff;
+    --header-color: #f3e9ea;
+    --header-branding-color: #fff;
+    --header-bg: #0f0508;
+    --header-link-color: #fff;
+    --breadcrumbs-fg: #d9c2c5;
+    --breadcrumbs-link-fg: #fff;
+    --breadcrumbs-bg: #3d0a14;
+    --link-fg: #ff7479;
+    --link-hover-color: #ffffff;
+    --link-selected-fg: #ff7479;
+    --hairline-color: rgba(255,255,255,.10);
+    --border-color: #3a1a20;
+    --error-fg: #ff7479;
+    --message-success-bg: #3d0a14;
+    --message-warning-bg: #4a3410;
+    --message-error-bg: #5a0e1b;
+    --darkest-bg: #0a0407;
+    --darker-bg: #170a0d;
+    --selected-bg: #2a0d13;
+    --selected-row: #2a0d13;
+    --button-fg: #fff;
+    --button-bg: #e0343c;
+    --button-hover-bg: #c92b32;
+    --default-button-bg: #e0343c;
+    --default-button-hover-bg: #c92b32;
+    --close-button-bg: #3a1a20;
+    --close-button-hover-bg: #4d242b;
+    --delete-button-bg: #8b1a24;
+    --delete-button-hover-bg: #a8202c;
+    --object-tools-fg: #fff;
+    --object-tools-bg: #5a0e1b;
+    --object-tools-hover-bg: #e0343c;
+    --font-family-primary: "DM Sans", system-ui, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --body-bg: #0a0407; --body-fg: #f3e9ea; --primary: #5a0e1b; --header-bg: #0f0508; --link-fg: #ff7479; }
+  }
+  html, body { font-family: "DM Sans", system-ui, sans-serif; }
+  body { background: #0a0407 radial-gradient(ellipse 60% 240px at 50% 60px, rgba(120,15,35,.35), transparent 80%) no-repeat; }
+  .theme-toggle { display: none !important; }
+
+  /* Cabecera */
+  #header { border-bottom: 1px solid rgba(255,255,255,.10); padding: 14px 28px; }
+  #site-name a, #site-name a:visited { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: .04em; font-size: 22px; color: #fff; }
+  .rl-dome { width: 28px; height: 16px; background: #e0343c; border-radius: 28px 28px 0 0; display: inline-block; }
+  .rl-sub { font-size: 12px; font-weight: 500; letter-spacing: 0; color: #b3a0a3; border: 1px solid rgba(255,255,255,.15); border-radius: 999px; padding: 2px 10px; }
+  #user-tools a { border-bottom: 0; }
+  .rl-store { display: inline-block; margin-left: 18px; background: #1d0e12; border: 1px solid rgba(255,255,255,.12); border-radius: 999px; padding: 6px 14px; color: #fff; font-size: 13px; }
+  div.breadcrumbs { border-radius: 0; }
+
+  /* Tarjetas */
+  .module { background: #170a0d; border: 1px solid rgba(255,255,255,.10); border-radius: 16px; overflow: hidden; }
+  .module h2, .module caption, .inline-group h2 { background: #5a0e1b; color: #fff; font-weight: 700; }
+  #changelist .paginator, .paginator { background: transparent; }
+  fieldset.module { background: #170a0d; }
+  .form-row { border-bottom: 1px solid rgba(255,255,255,.07); }
+
+  /* Tablas */
+  thead th { background: #1d0e12; color: #d9c2c5; border-bottom: 1px solid rgba(255,255,255,.10); }
+  tr:nth-child(even), tr:nth-child(odd) { background: transparent; }
+  tbody tr:hover { background: #2a0d13; }
+  td, th { border-bottom: 1px solid rgba(255,255,255,.07); }
+
+  /* Botones y campos */
+  .button, input[type=submit], input[type=button], .submit-row input, a.button, .object-tools a {
+    border-radius: 999px; font-weight: 700; border: 0;
+  }
+  .object-tools a { padding: 7px 16px; }
+  .submit-row { background: #170a0d; border: 1px solid rgba(255,255,255,.10); border-radius: 16px; }
+  input[type=text], input[type=password], input[type=email], input[type=url], input[type=number],
+  input[type=search], input[type=date], input[type=time], textarea, select, .vTextField {
+    background: #0a0407; color: #f3e9ea; border: 1px solid #3a1a20; border-radius: 10px; padding: 7px 10px;
+  }
+  input:focus, textarea:focus, select:focus { border-color: #e0343c; outline: none; }
+  select[multiple] { border-radius: 10px; }
+  .selector .selector-available h2, .selector .selector-chosen h2 { background: #3d0a14; color: #fff; }
+  #changelist-filter { background: #170a0d; border: 1px solid rgba(255,255,255,.10); border-radius: 16px; }
+  #changelist-filter h2 { background: #3d0a14; color: #fff; }
+  #changelist-filter li.selected a { color: #ff7479; font-weight: 700; }
+  ul.messagelist li { border-radius: 12px; }
+
+  /* Login */
+  .login #container { background: #170a0d; border: 1px solid rgba(255,255,255,.10); border-radius: 20px; overflow: hidden; margin-top: 8vh; }
+  .login #header { justify-content: center; }
+</style>
+{% endblock %}
+
+{% block branding %}
+<div id="site-name">
+  <a href="{% url 'admin:index' %}"><span class="rl-dome"></span>REDLINE <span class="rl-sub">Administración</span></a>
+</div>
+{% endblock %}
+
+{% block nav-global %}<a class="rl-store" href="/">← Ver tienda</a>{% endblock %}

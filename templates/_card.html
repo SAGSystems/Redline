@@ -1,0 +1,20 @@
+<article class="rounded-2xl overflow-hidden bg-card border border-white/10 flex flex-col">
+  <a href="{% url 'detail' game.slug %}">{% include "_cover.html" with h="h-[150px]" show_title=True %}</a>
+  <div class="p-3.5 flex flex-col gap-1.5">
+    <div class="flex flex-wrap gap-1.5">
+      {% for g in game.genres.all %}<span class="rounded-full bg-wine px-3 py-0.5 text-xs">{{ g.name }}</span>{% endfor %}
+    </div>
+    <p class="text-xs text-white/55">{{ game.platform_text }} · ★ {{ game.rating|floatformat:"-1" }}</p>
+    <div class="flex items-center justify-between mt-1.5">
+      <span class="font-bold">${{ game.price }}</span>
+      <a href="{% url 'detail' game.slug %}" class="rounded-full bg-line px-4 py-1.5 text-sm font-bold">Ver</a>
+    </div>
+  </div>
+  {% if user.is_staff %}
+  <form method="post" action="{% url 'game_delete' game.slug %}" class="px-3.5 pb-3.5"
+        onsubmit="return confirm('¿Eliminar {{ game.title|escapejs }} del catálogo? También se quitará de las bibliotecas.')">
+    {% csrf_token %}
+    <button class="w-full rounded-full border border-line/50 text-line py-1.5 text-xs font-bold hover:bg-wine">Eliminar</button>
+  </form>
+  {% endif %}
+</article>

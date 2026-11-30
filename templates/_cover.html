@@ -1,0 +1,9 @@
+<div class="relative overflow-hidden {{ h }}" style="{{ game.gradient }}">
+  {% if game.cover %}
+  <img src="{{ game.cover.url }}" alt="{{ game.title }}" class="absolute inset-0 w-full h-full object-cover">
+  <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
+  {% endif %}
+  {% if show_title %}
+  <span class="absolute bottom-3 left-3.5 right-3 font-bold {{ title_size|default:'text-[17px]' }}">{{ game.title }}</span>
+  {% endif %}
+</div>

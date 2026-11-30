@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Carrito · Redline{% endblock %}
+{% block content %}
+<h1 class="text-xl font-bold mb-4">Tu carrito</h1>
+{% if games %}
+<div class="space-y-3">
+  {% for game in games %}
+  <div class="rounded-2xl bg-card border border-white/10 p-3 flex items-center gap-4">
+    <div class="w-[90px] rounded-xl overflow-hidden shrink-0">{% include "_cover.html" with h="h-[60px]" %}</div>
+    <div class="flex-1">
+      <a href="{% url 'detail' game.slug %}" class="font-bold">{{ game.title }}</a>
+      <p class="text-xs text-white/55">{{ game.genre_text }} · {{ game.platform_text }}</p>
+    </div>
+    <span class="font-bold">${{ game.price }}</span>
+    <form method="post" action="{% url 'cart_remove' game.slug %}">{% csrf_token %}
+      <button class="px-2 text-white/60 hover:text-white" title="Quitar">×</button>
+    </form>
+  </div>
+  {% endfor %}
+</div>
+
+<div class="mt-5 rounded-2xl bg-[#3d0a14] px-5 py-4 grid grid-cols-3 items-center">
+  <span>Total</span>
+  <span class="text-2xl font-bold text-center">${{ total }}</span>
+  <div class="text-right">
+    {% if user.is_authenticated %}
+    <form method="post" action="{% url 'checkout' %}">{% csrf_token %}
+      <button class="rounded-full bg-line px-5 py-2.5 text-sm font-bold">Pagar (simulado)</button>
+    </form>
+    {% else %}
+    <a href="{% url 'login' %}?next={% url 'cart' %}" class="inline-block rounded-full bg-line px-5 py-2.5 text-sm font-bold">Ingresa para pagar</a>
+    {% endif %}
+  </div>
+</div>
+{% else %}
+<p class="text-white/60">Tu carrito está vacío. <a href="{% url 'catalog' %}" class="text-line font-bold">Explorar catálogo</a></p>
+{% endif %}
+{% endblock %}

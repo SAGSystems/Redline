@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}{{ title }} · Redline{% endblock %}
+{% block content %}
+<div class="{% if wide %}max-w-2xl{% else %}max-w-md{% endif %} mx-auto">
+  <h1 class="text-xl font-bold mb-4">{{ title }}</h1>
+  <form method="post" {% if multipart %}enctype="multipart/form-data"{% endif %}
+        class="rounded-2xl bg-card border border-white/10 p-6 space-y-4">
+    {% csrf_token %}
+    {% include "_fields.html" %}
+    <button class="rounded-full bg-line px-6 py-2.5 text-sm font-bold">{{ submit }}</button>
+  </form>
+  {% if alt_url %}
+  <p class="text-sm text-white/60 mt-4">{{ alt_text }} <a href="{{ alt_url }}" class="text-line font-bold">{{ alt_label }}</a></p>
+  {% endif %}
+</div>
+{% endblock %}

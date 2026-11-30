@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Logros · Redline{% endblock %}
+{% block content %}
+<h1 class="text-xl font-bold mb-1">Logros</h1>
+<p class="text-sm text-white/60 mb-4">{{ earned_count }} de {{ rows|length }} desbloqueados</p>
+<div class="grid gap-4 sm:grid-cols-2">
+  {% for a in rows %}
+  <div class="rounded-2xl bg-card border {% if a.earned_at %}border-line/60{% else %}border-white/10 opacity-50{% endif %} p-4 flex items-center gap-4">
+    <span class="text-3xl">{% if a.earned_at %}🏆{% else %}🔒{% endif %}</span>
+    <div>
+      <p class="font-bold">{{ a.name }}</p>
+      <p class="text-xs text-white/55">{{ a.description }}</p>
+      {% if a.earned_at %}<p class="text-xs text-line mt-1">Obtenido el {{ a.earned_at|date:"d/m/Y" }}</p>{% endif %}
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Catálogo · Redline{% endblock %}
+{% block content %}
+<div class="flex items-center justify-between mb-4">
+  <h1 class="text-xl font-bold">Catálogo</h1>
+  {% if user.is_staff %}<a href="{% url 'game_create' %}" class="rounded-full bg-line px-5 py-2 text-sm font-bold">+ Agregar juego</a>{% endif %}
+</div>
+
+<form method="get" class="rounded-2xl bg-card border border-white/10 px-4 py-3.5 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-white/60">
+  {% if q %}<input type="hidden" name="q" value="{{ q }}">{% endif %}
+  <label for="genre">Género</label>
+  <select id="genre" name="genre" onchange="this.form.submit()" class="rounded-lg bg-[#1d0e12] border border-white/10 px-3 py-1.5 text-white/80">
+    <option value="">Todos</option>
+    {% for g in genres %}<option value="{{ g }}" {% if g == genre %}selected{% endif %}>{{ g }}</option>{% endfor %}
+  </select>
+  <label for="platform">Plataforma</label>
+  <select id="platform" name="platform" onchange="this.form.submit()" class="rounded-lg bg-[#1d0e12] border border-white/10 px-3 py-1.5 text-white/80">
+    <option value="">Todas</option>
+    {% for p in platforms %}<option value="{{ p }}" {% if p == platform %}selected{% endif %}>{{ p }}</option>{% endfor %}
+  </select>
+  <label for="max_price">Precio máx.</label>
+  <input id="max_price" type="range" name="max_price" min="0" max="{{ limit }}" step="1" value="{{ max_price }}"
+         class="accent-[#e0343c]" oninput="document.getElementById('pv').textContent='$'+this.value" onchange="this.form.submit()">
+  <span id="pv" class="font-bold text-white">${{ max_price }}</span>
+</form>
+
+<h2 class="mt-6 mb-3 text-xl font-bold">
+  {{ games|length }} juego{{ games|length|pluralize }}{% if q %} <span class="text-white/50 text-base font-normal">para «{{ q }}»</span>{% endif %}
+</h2>
+{% if games %}
+<div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+  {% for game in games %}{% include "_card.html" %}{% endfor %}
+</div>
+{% else %}
+<p class="text-white/60">No se encontraron juegos con esos filtros.</p>
+{% endif %}
+{% endblock %}

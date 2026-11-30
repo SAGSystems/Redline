@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+{% if featured %}
+<section class="rounded-3xl p-8 sm:p-11 min-h-[260px] flex flex-col justify-center"
+         style="background:linear-gradient(100deg,#d93a40 0%,#5c111d 38%,#0b0306 78%)">
+  <span class="self-start rounded-full bg-black/30 px-3 py-1 text-xs">Juego destacado</span>
+  <h1 class="mt-4 text-5xl font-bold">{{ featured.title }}</h1>
+  <div class="mt-5 flex flex-wrap gap-3">
+    <a href="{% url 'detail' featured.slug %}" class="rounded-full bg-white text-black px-6 py-3 text-sm font-bold">Ver juego</a>
+    <a href="{% url 'catalog' %}" class="rounded-full bg-[#1a0a0d] px-6 py-3 text-sm font-bold">Explorar catálogo</a>
+  </div>
+</section>
+
+<h2 class="mt-8 mb-3 text-xl font-bold">Mejor valorados</h2>
+<div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+  {% for game in top %}{% include "_card.html" %}{% endfor %}
+</div>
+{% else %}
+<p class="text-white/60">Aún no hay juegos en el catálogo. Ejecuta <code>python manage.py seed</code> o agrégalos desde el panel.</p>
+{% endif %}
+{% endblock %}

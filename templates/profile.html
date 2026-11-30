@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Mi perfil · Redline{% endblock %}
+{% block content %}
+<div class="max-w-xl mx-auto">
+  <h1 class="text-xl font-bold mb-4">Mi perfil</h1>
+  <div class="grid grid-cols-3 gap-3 mb-5 text-center">
+    <div class="rounded-2xl bg-card border border-white/10 py-4"><p class="text-2xl font-bold">{{ games_count }}</p><p class="text-xs text-white/55">Juegos</p></div>
+    <div class="rounded-2xl bg-card border border-white/10 py-4"><p class="text-2xl font-bold">${{ spent }}</p><p class="text-xs text-white/55">Gastado</p></div>
+    <div class="rounded-2xl bg-card border border-white/10 py-4"><p class="text-2xl font-bold">{{ achievements_count }}</p><p class="text-xs text-white/55">Logros</p></div>
+  </div>
+  <form method="post" class="rounded-2xl bg-card border border-white/10 p-6 space-y-4">
+    {% csrf_token %}
+    <p class="text-sm text-white/60">Usuario: <span class="text-white font-bold">{{ user.username }}</span></p>
+    {% include "_fields.html" %}
+    <button class="rounded-full bg-line px-6 py-2.5 text-sm font-bold">Guardar cambios</button>
+  </form>
+</div>
+{% endblock %}

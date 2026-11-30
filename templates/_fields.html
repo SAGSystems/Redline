@@ -1,0 +1,21 @@
+{% if form.non_field_errors %}
+<div class="rounded-xl bg-wine/60 border border-line/30 px-4 py-2 text-sm">{{ form.non_field_errors }}</div>
+{% endif %}
+{% for field in form %}
+<div>
+  <label for="{{ field.id_for_label }}" class="block text-sm text-white/70 mb-1.5">{{ field.label }}</label>
+  {% if field.widget_type == "checkboxselectmultiple" %}
+    <div class="flex flex-wrap gap-2">
+      {% for opt in field %}
+      <label class="inline-flex items-center gap-2 rounded-full bg-[#1d0e12] border border-white/10 px-3 py-1.5 text-sm cursor-pointer">
+        {{ opt.tag }} {{ opt.choice_label }}
+      </label>
+      {% endfor %}
+    </div>
+    <p class="text-xs text-white/40 mt-1.5">Puedes elegir varias opciones.</p>
+  {% else %}
+    {{ field }}
+  {% endif %}
+  {% for e in field.errors %}<p class="text-xs text-red-400 mt-1">{{ e }}</p>{% endfor %}
+</div>
+{% endfor %}

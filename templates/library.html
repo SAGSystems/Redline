@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Mi biblioteca · Redline{% endblock %}
+{% block content %}
+<h1 class="text-xl font-bold mb-4">Mi biblioteca</h1>
+{% if items %}
+<div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+  {% for item in items %}{% with game=item.game %}
+  <article class="rounded-2xl overflow-hidden bg-card border border-white/10">
+    <a href="{% url 'detail' game.slug %}">{% include "_cover.html" with h="h-[150px]" show_title=True %}</a>
+    <div class="p-3.5 space-y-2">
+      <p class="text-xs text-white/55">{{ game.genre_text }} · {{ game.platform_text }}</p>
+      <p class="text-xs text-white/40">Comprado el {{ item.purchased_at|date:"d/m/Y" }}</p>
+      <button onclick="alert('Descarga simulada: en esta versión los juegos no tienen archivos.')"
+              class="w-full rounded-full bg-line py-1.5 text-sm font-bold">Descargar</button>
+    </div>
+  </article>
+  {% endwith %}{% endfor %}
+</div>
+{% else %}
+<p class="text-white/60">Todavía no tienes juegos. <a href="{% url 'catalog' %}" class="text-line font-bold">Ir al catálogo</a></p>
+{% endif %}
+{% endblock %}
