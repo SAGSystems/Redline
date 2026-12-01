@@ -2,6 +2,9 @@
 
 Proyecto académico. Django + PostgreSQL + TailwindCSS (CDN).
 
+## Video de sustentación
+[Ver video de la sustentación](https://www.youtube.com/watch?v=54qWIv0YHUc)
+
 ## Funciones
 - Catálogo con filtros (género, plataforma, precio máx.) y búsqueda por nombre
 - Detalle de juego, carrito y pago **simulado**
