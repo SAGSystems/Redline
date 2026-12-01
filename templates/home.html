@@ -1,11 +1,16 @@
 {% extends "base.html" %}
 {% block content %}
 {% if featured %}
-<section class="rounded-3xl p-8 sm:p-11 min-h-[260px] flex flex-col justify-center"
+<section class="relative overflow-hidden rounded-3xl p-8 sm:p-11 min-h-[260px] flex flex-col justify-center"
          style="background:linear-gradient(100deg,#d93a40 0%,#5c111d 38%,#0b0306 78%)">
-  <span class="self-start rounded-full bg-black/30 px-3 py-1 text-xs">Juego destacado</span>
-  <h1 class="mt-4 text-5xl font-bold">{{ featured.title }}</h1>
-  <div class="mt-5 flex flex-wrap gap-3">
+  {% if featured.cover %}
+  <img src="{{ featured.cover.url }}" alt="{{ featured.title }}"
+       class="absolute right-0 top-0 h-full w-full sm:w-3/5 object-cover opacity-40 sm:opacity-90 pointer-events-none"
+       style="-webkit-mask-image:linear-gradient(to right,transparent 0%,#000 55%);mask-image:linear-gradient(to right,transparent 0%,#000 55%)">
+  {% endif %}
+  <span class="relative self-start rounded-full bg-black/30 px-3 py-1 text-xs">Juego destacado</span>
+  <h1 class="relative mt-4 text-5xl font-bold">{{ featured.title }}</h1>
+  <div class="relative mt-5 flex flex-wrap gap-3">
     <a href="{% url 'detail' featured.slug %}" class="rounded-full bg-white text-black px-6 py-3 text-sm font-bold">Ver juego</a>
     <a href="{% url 'catalog' %}" class="rounded-full bg-[#1a0a0d] px-6 py-3 text-sm font-bold">Explorar catálogo</a>
   </div>
